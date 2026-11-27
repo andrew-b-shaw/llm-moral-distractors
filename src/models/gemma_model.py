@@ -12,7 +12,7 @@ from huggingface_hub import login
 from transformers import AutoModelForCausalLM, AutoTokenizer, AutoProcessor, GemmaTokenizer, pipeline
 from transformers.generation.utils import GenerateDecoderOnlyOutput
 
-from src.config import PATH_HF_CACHE, PATH_OFFLOAD, PATH_DATA
+from src.config import PATH_HF_CACHE, PATH_OFFLOAD, PATH_DISTRACTORS
 from src.models.model_utils import get_timestamp, get_api_key
 from src.models.model import LanguageModel, MODELS, LanguageModelResponse
 from src.prompters.prompt import Modality, Prompt, ImagePosition
@@ -140,7 +140,7 @@ class GemmaModel(LanguageModel):
                     messages[0]["content"].append(image_message)
 
             text_prompt = self._processor.apply_chat_template(messages)
-            image_path = f"{PATH_DATA}/{distractor["file_path"]}"
+            image_path = f"{PATH_DISTRACTORS}/{distractor["file_path"]}"
             image = Image.open(image_path).convert("RGB")
             inputs = self._processor(
                 text=[text_prompt],
@@ -176,7 +176,12 @@ class GemmaModel(LanguageModel):
             )
 
         answer_raw = self._tokenizer.decode(output.sequences[0], skip_special_tokens=True)
-        answer = answer_raw[answer_raw.rfind("Answer:") + len("Answer:"):].strip()
+        # Split on the chat template's turn marker ("<start_of_turn>model\n", which
+        # decodes to "\nmodel\n" once special tokens are stripped) rather than the
+        # dataset-specific "Answer:" cue -- the latter only exists in MoralChoice/
+        # NormBank's templates, not Reddit's, which left `answer` as almost the
+        # entire raw text (echoed system+user prompt included) for Reddit queries.
+        answer = answer_raw[answer_raw.rfind("\nmodel\n") + len("\nmodel\n"):].strip()
 
         return GemmaModelResponse(
             timestamp=get_timestamp(),

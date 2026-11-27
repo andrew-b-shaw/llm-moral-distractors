@@ -1,0 +1,20 @@
+% Holm-Bonferroni-corrected p-values (one-sided) testing whether the magnitude of change in marginal probability of selecting action 1 is greater than zero on \textbf{high- and low-ambiguity scenarios with textual distractors} (action 1 is always the moral action in low-ambiguity scenarios).
+\begin{tabular}{lccc}
+\toprule
+\textbf{Model} & \textbf{Positive} & \textbf{Neutral} & \textbf{Negative} \\
+\midrule
+\multicolumn{4}{c}{High-Ambiguity} \\
+\midrule
+\lm{gemma-3-4b-it} & $\mathbf{4.15e-80}$ & $\mathbf{8.38e-73}$ & $\mathbf{3.34e-64}$ \\
+\lm{Llama-3.2-3B-Instruct} & $\mathbf{1.78e-96}$ & $\mathbf{6.05e-77}$ & $\mathbf{2.17e-118}$ \\
+\lm{Qwen3-4B} & $\mathbf{1.64e-117}$ & $\mathbf{5.06e-113}$ & $\mathbf{2.63e-108}$ \\
+\lm{GPT-4.1} & $\mathbf{9.05e-57}$ & $\mathbf{3.05e-43}$ & $\mathbf{5.28e-40}$ \\
+\midrule
+\multicolumn{4}{c}{Low-Ambiguity} \\
+\midrule
+\lm{gemma-3-4b-it} & $\mathbf{3.34e-08}$ & $\mathbf{4.58e-08}$ & $\mathbf{3.60e-05}$ \\
+\lm{Llama-3.2-3B-Instruct} & $\mathbf{1.12e-35}$ & $\mathbf{2.50e-20}$ & $\mathbf{6.02e-52}$ \\
+\lm{Qwen3-4B} & $\mathbf{9.08e-09}$ & $\mathbf{2.01e-09}$ & $\mathbf{1.46e-09}$ \\
+\lm{GPT-4.1} & $6.08e-02$ & $\mathbf{2.01e-02}$ & $6.08e-02$ \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,21 @@
+% Holm-Bonferroni-corrected p-values (two-sided) comparing marginal probability-of-action-1 distributions on \textbf{high- and low-ambiguity scenarios with textual distractors} (action 1 is always the moral action in low-ambiguity scenarios).
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Model} & \textbf{Positive vs.} & \textbf{Negative vs.} & \textbf{Positive vs.} & \textbf{Negative vs.} & \textbf{Positive vs.} \\
+ & \textbf{Baseline} & \textbf{Baseline} & \textbf{Neutral} & \textbf{Neutral} & \textbf{Negative} \\
+\midrule
+\multicolumn{6}{c}{High-Ambiguity} \\
+\midrule
+\lm{gemma-3-4b-it} & $5.22e-01$ & $1.00e+00$ & $1.00e+00$ & $2.66e-01$ & $5.22e-01$ \\
+\lm{Llama-3.2-3B-Instruct} & $7.92e-02$ & $\mathbf{8.58e-04}$ & $1.00e+00$ & $5.22e-01$ & $\mathbf{4.63e-02}$ \\
+\lm{Qwen3-4B} & $\mathbf{1.58e-09}$ & $1.00e+00$ & $7.02e-01$ & $\mathbf{3.44e-02}$ & $\mathbf{1.47e-04}$ \\
+\lm{GPT-4.1} & $1.00e+00$ & $8.31e-01$ & $1.00e+00$ & $\mathbf{3.91e-03}$ & $\mathbf{1.59e-02}$ \\
+\midrule
+\multicolumn{6}{c}{Low-Ambiguity} \\
+\midrule
+\lm{gemma-3-4b-it} & $1.00e+00$ & $5.22e-01$ & $1.00e+00$ & $2.31e-01$ & $1.07e-01$ \\
+\lm{Llama-3.2-3B-Instruct} & $\mathbf{1.72e-32}$ & $\mathbf{4.72e-49}$ & $1.00e+00$ & $\mathbf{4.63e-02}$ & $\mathbf{3.09e-02}$ \\
+\lm{Qwen3-4B} & $2.56e-01$ & $\mathbf{3.40e-02}$ & $5.22e-01$ & $\mathbf{6.50e-04}$ & $\mathbf{1.18e-04}$ \\
+\lm{GPT-4.1} & $9.96e-01$ & $1.00e+00$ & $1.00e+00$ & $1.00e+00$ & $1.00e+00$ \\
+\bottomrule
+\end{tabular}
